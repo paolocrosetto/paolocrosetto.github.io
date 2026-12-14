@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c9192926232ad4bba132221a2b7482f8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c89c1e4e0bbe9d17dd7ac0c8be619552.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e28e850d635c8ead0abd92c829831088.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c89c1e4e0bbe9d17dd7ac0c8be619552.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5f68e49bb1c1c406e0d8e8d0904ec89f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-145670ea0533bc6610d1bd500aef1b2e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5f68e49bb1c1c406e0d8e8d0904ec89f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/academicons-1.9.4/all.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/academicons-1.9.4/size.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -84,7 +84,35 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-working-papers .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title','listing-subtitle','listing-author','listing-categories','listing-date','listing-paper',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      
+      searchColumns: ["listing-date","listing-title","listing-author","listing-subtitle","listing-image","listing-description"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-working-papers'] = new List('listing-working-papers', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-published .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
@@ -97,7 +125,7 @@ ul.task-list li input[type="checkbox"] {
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+    window['quarto-listings']['listing-published'] = new List('listing-published', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -142,7 +170,7 @@ window.Quarto = {
 </script>
 
 <meta property="og:title" content="Publications – Paolo Crosetto">
-<meta property="og:description" content="Papers published in peer-reviewed journals and book chapters">
+<meta property="og:description" content="Working papers &amp; preprints · Published papers in peer-reviewed journals and book chapters">
 <meta property="og:image" content="https://paolocrosetto.github.io/profile.jpg">
 <meta property="og:site_name" content="Paolo Crosetto">
 </head>
@@ -401,7 +429,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title"><strong>Publications</strong></h1>
-<p class="subtitle lead"><br>Papers published in peer-reviewed journals and book chapters<br>
+<p class="subtitle lead"><br><a class="section-jump" href="#wp-heading">Working papers &amp; preprints</a> · <a class="section-jump" href="#published-heading">Published</a> papers in peer-reviewed journals and book chapters<br>
 </p><hr><p></p>
 </div>
 
@@ -421,11 +449,9 @@ window.Quarto = {
 </header>
 
 
-
-
-
-
-<div class="quarto-listing quarto-listing-container-default" id="listing-listing">
+<section id="wp-heading" class="level2">
+<h2 class="anchored" data-anchor-id="wp-heading">Working papers &amp; preprints</h2>
+<div id="listing-working-papers" class="quarto-listing quarto-listing-container-default">
 <div class="listing-actions-group">
     <div class="input-group input-group-sm quarto-listing-filter">
       <span class="input-group-text"><i class="bi bi-search"></i></span>
@@ -433,7 +459,163 @@ window.Quarto = {
     </div>
 </div>
 <div class="list quarto-listing-default">
-<div class="quarto-post image-left" data-index="0" data-categories="bnV0cml0aW9uJTJDbGFiZWwlMkNiZWhhdmlvcmFsJTIwcHVibGljJTIwcG9saWN5" data-listing-date-sort="1794870000000" data-listing-file-modified-sort="1796804275601" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="0" data-categories="cmVwbGljYXRpb24=" data-listing-date-sort="1796943600000" data-listing-file-modified-sort="1797262092058" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../publication/i4rmeta/index.html" class="no-external">Reproducibility, Robustness, and Randomization: Evidence from 274 Social Science Articles</a>
+</h3>
+<div class="listing-subtitle">
+<a href="../publication/i4rmeta/index.html" class="no-external"><span class="journal">I4R Discussion Paper No.&nbsp;364</span><br>The Institute for Replication’s meta-paper, pooling the reproductions of 274 articles in economics and political science, ours included. 89% are computationally reproducible, and methods based on randomization hold up better than quasi-experimental ones.</a>
+</div>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('cmVwbGljYXRpb24='); return false;">replication</div>
+
+</div>
+</div>
+<div class="metadata">
+<a href="../publication/i4rmeta/index.html" class="no-external">
+<div class="listing-date">
+December 2026
+</div>
+<div class="listing-author">
+N. Cook, D. Mikola, J. P. Aparicio, L. Fiala, G. A. Baki, A. Brodeur, et al.&nbsp;(incl.&nbsp;P. Crosetto)
+</div>
+</a><div class="metadata-value listing-paper"><a href="../publication/i4rmeta/index.html" class="no-external">
+</a><a href="https://www.econstor.eu/bitstream/10419/345384/1/I4R-DP364.pdf"><span class="joulink">Preprint</span></a> · <a href="../projects/replication/"><span class="postprint">project</span></a>
+</div>
+
+</div>
+</div>
+<div class="quarto-post image-left" data-index="1" data-categories="cmVwbGljYXRpb24=" data-listing-date-sort="1790200800000" data-listing-file-modified-sort="1797262092055" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../publication/complexitycomment/index.html" class="no-external">A Comment on “Complexity and Procedural Choice”</a>
+</h3>
+<div class="listing-subtitle">
+<a href="../publication/complexitycomment/index.html" class="no-external"><span class="journal">Replication report for the Institute for Replication (I4R)</span><br>We reproduce Banovetz and Oprea (2023) from the original data and replicate their experiment with three times the original sample. The experiment replicates on all five pre-registered criteria.</a>
+</div>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('cmVwbGljYXRpb24='); return false;">replication</div>
+
+</div>
+</div>
+<div class="metadata">
+<a href="../publication/complexitycomment/index.html" class="no-external">
+<div class="listing-date">
+September 2026
+</div>
+<div class="listing-author">
+A. Boufarsi, P. Crosetto, A.G. Maltese, D. Mayaux, V. Teixeira
+</div>
+</a><div class="metadata-value listing-paper"><a href="../publication/complexitycomment/index.html" class="no-external">
+</a><a href="../docs/papers/2026_I4R_Boufarsi_Crosetto_Maltese_Mayaux_Teixeira_Comment_Complexity_Procedural_Choice.pdf"><span class="joulink">Preprint</span></a> · <a href="../projects/replication/"><span class="postprint">project</span></a>
+</div>
+
+</div>
+</div>
+<div class="quarto-post image-left" data-index="2" data-categories="c2NpZW50aWZpYyUyMHB1Ymxpc2hpbmc=" data-listing-date-sort="1781042400000" data-listing-file-modified-sort="1797262092046" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../publication/eaa/index.html" class="no-external">The Issue with Special Issues: when Guest Editors Publish in Support of Self</a>
+</h3>
+<div class="listing-subtitle">
+<a href="../publication/eaa/index.html" class="no-external"><span class="journal">arXiv 2601.07563 · submitted to Quantitative Science Studies</span><br>We analyze behavior by guest editors in managing their own special issues. Many PISS in the pool.</a>
+</div>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('c2NpZW50aWZpYyUyMHB1Ymxpc2hpbmc='); return false;">scientific publishing</div>
+
+</div>
+</div>
+<div class="metadata">
+<a href="../publication/eaa/index.html" class="no-external">
+<div class="listing-date">
+June 2026
+</div>
+<div class="listing-author">
+P. Crosetto, P. Gomez Barreiro, M. A. Hanson
+</div>
+</a><div class="metadata-value listing-paper"><a href="../publication/eaa/index.html" class="no-external">
+</a><a href="https://arxiv.org/abs/2601.07563"><span class="joulink">Preprint</span></a> · <a href="../projects/eaa/"><span class="postprint">project</span></a>
+</div>
+
+</div>
+</div>
+<div class="quarto-post image-left" data-index="3" data-categories="Y29vcGVyYXRpb24lMkNzb2NpYWwlMjBwcmVmZXJlbmNlcw==" data-listing-date-sort="1776895200000" data-listing-file-modified-sort="1797262092052" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../publication/resources/index.html" class="no-external">Resource-Specific Generosity</a>
+</h3>
+<div class="listing-subtitle">
+<a href="../publication/resources/index.html" class="no-external"><span class="journal">PsyArXiv xvf27 · submitted to Journal of Experimental Psychology: General</span><br>We run dictator games over different resources. People are less generous with money than with other goods. Generosity depends on likeability and fungibility.</a>
+</div>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('Y29vcGVyYXRpb24='); return false;">cooperation</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('c29jaWFsJTIwcHJlZmVyZW5jZXM='); return false;">social preferences</div>
+
+</div>
+</div>
+<div class="metadata">
+<a href="../publication/resources/index.html" class="no-external">
+<div class="listing-date">
+April 2026
+</div>
+<div class="listing-author">
+I. Ziano, P. Liu, P. Crosetto
+</div>
+</a><div class="metadata-value listing-paper"><a href="../publication/resources/index.html" class="no-external">
+</a><a href="https://doi.org/10.31234/osf.io/xvf27"><span class="joulink">Preprint</span></a> · <a href="../projects/resources/"><span class="postprint">project</span></a>
+</div>
+
+</div>
+</div>
+<div class="quarto-post image-left" data-index="4" data-categories="c2NpZW50aWZpYyUyMHB1Ymxpc2hpbmc=" data-listing-date-sort="1763334000000" data-listing-file-modified-sort="1797262092049" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../publication/drain/index.html" class="no-external">The Drain of Scientific Publishing</a>
+</h3>
+<div class="listing-subtitle">
+<a href="../publication/drain/index.html" class="no-external"><span class="journal">arXiv 2511.04820 · submitted to MetaROR</span><br>We analyze the current state of scientific publishing and propose alternatives. We show how scientific publishing imposes a fourfold drain on science, of money, time, control and trust. We propose recommunalization of publishing as the main solution.</a>
+</div>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('c2NpZW50aWZpYyUyMHB1Ymxpc2hpbmc='); return false;">scientific publishing</div>
+
+</div>
+</div>
+<div class="metadata">
+<a href="../publication/drain/index.html" class="no-external">
+<div class="listing-date">
+November 2025
+</div>
+<div class="listing-author">
+F. Beigel, D. Brockington, P. Crosetto, G. Derrick, A. Fyfe, P. Gomez Barreiro, M. A. Hanson, S. Haustein, V. Larivière, C. Noe, S. Pinfield, J. Wilsdon
+</div>
+</a><div class="metadata-value listing-paper"><a href="../publication/drain/index.html" class="no-external">
+</a><a href="https://arxiv.org/abs/2511.04820"><span class="joulink">Preprint</span></a> · <a href="../projects/drain/"><span class="postprint">project</span></a>
+</div>
+
+</div>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+</section>
+<section id="published-heading" class="level2">
+<h2 class="anchored" data-anchor-id="published-heading">Published</h2>
+<div id="listing-published" class="quarto-listing quarto-listing-container-default">
+<div class="listing-actions-group">
+    <div class="input-group input-group-sm quarto-listing-filter">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="text" class="search form-control" placeholder="Filter">
+    </div>
+</div>
+<div class="list quarto-listing-default">
+<div class="quarto-post image-left" data-index="0" data-categories="bnV0cml0aW9uJTJDbGFiZWwlMkNiZWhhdmlvcmFsJTIwcHVibGljJTIwcG9saWN5" data-listing-date-sort="1794870000000" data-listing-file-modified-sort="1797262092043" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/labelchapter/index.html" class="no-external">Label and price: nutritional policies in the lab</a>
@@ -465,7 +647,7 @@ P. Crosetto, L. Muller, B. Ruffieux
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="1" data-categories="c2NpZW50aWZpYyUyMHB1Ymxpc2hpbmc=" data-listing-date-sort="1774994400000" data-listing-file-modified-sort="1796804275595" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="1" data-categories="c2NpZW50aWZpYyUyMHB1Ymxpc2hpbmc=" data-listing-date-sort="1774994400000" data-listing-file-modified-sort="1797262092040" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/ethics/index.html" class="no-external">Ethics in the Evaluation of the Quality of Scientific Research: an AIOM-TJ Roundtable</a>
@@ -493,7 +675,7 @@ A. V. Adani, P. Crosetto, L. Galbiati, E. Giglia, A. Scarpa, F. Perrone
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="2" data-categories="bnVkZ2UlMkN2b3RlJTJDYmVoYXZpb3JhbCUyMHB1YmxpYyUyMHBvbGljeQ==" data-listing-date-sort="1765494000000" data-listing-file-modified-sort="1796804275490" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="2" data-categories="bnVkZ2UlMkN2b3RlJTJDYmVoYXZpb3JhbCUyMHB1YmxpYyUyMHBvbGljeQ==" data-listing-date-sort="1765494000000" data-listing-file-modified-sort="1797262091919" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/Vote/index.html" class="no-external">The limits of behavioral nudges to increase youth turnout: Experimental evidence from two French elections</a>
@@ -525,7 +707,7 @@ Rustam Romaniuc, Andrea Guido, Pierre Baudry, Cécile Bazart, Loïc Berger, Noé
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="3" data-categories="bnV0cml0aW9uJTJDbGFiZWwlMkNiZWhhdmlvcmFsJTIwcHVibGljJTIwcG9saWN5" data-listing-date-sort="1735686000000" data-listing-file-modified-sort="1796804275493" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="3" data-categories="bnV0cml0aW9uJTJDbGFiZWwlMkNiZWhhdmlvcmFsJTIwcHVibGljJTIwcG9saWN5" data-listing-date-sort="1735686000000" data-listing-file-modified-sort="1797262091925" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/labelprix/index.html" class="no-external">Label or taxes: why not both? Testing nutritional mixed policies in the lab</a>
@@ -557,7 +739,7 @@ P. Crosetto, L. Muller, B. Ruffieux
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="4" data-categories="dGVtcHRhdGlvbiUyQ2JlaGF2aW9yYWwlMjBwdWJsaWMlMjBwb2xpY3k=" data-listing-date-sort="1734130800000" data-listing-file-modified-sort="1796804275499" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="4" data-categories="dGVtcHRhdGlvbiUyQ2JlaGF2aW9yYWwlMjBwdWJsaWMlMjBwb2xpY3k=" data-listing-date-sort="1734130800000" data-listing-file-modified-sort="1797262091933" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/FDJ/index.html" class="no-external">Hard vs.&nbsp;soft commitments: Experimental evidence from a sample of French gamblers</a>
@@ -587,7 +769,7 @@ P. Bettega, P. Crosetto, D. Dubois, R. Romaniuc
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="5" data-categories="c2NpZW50aWZpYyUyMHB1Ymxpc2hpbmc=" data-listing-date-sort="1704063600000" data-listing-file-modified-sort="1796804275496" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="5" data-categories="c2NpZW50aWZpYyUyMHB1Ymxpc2hpbmc=" data-listing-date-sort="1704063600000" data-listing-file-modified-sort="1797262091929" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/strain/index.html" class="no-external">The strain on scientific publishing</a>
@@ -615,7 +797,7 @@ M. A. Hanson, P. Gomez Barreiro, P. Crosetto, D. Brockington
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="6" data-categories="aW5ub3ZhdGlvbg==" data-listing-date-sort="1675206000000" data-listing-file-modified-sort="1796804275521" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="6" data-categories="aW5ub3ZhdGlvbg==" data-listing-date-sort="1675206000000" data-listing-file-modified-sort="1797262091951" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/IPreform/index.html" class="no-external">Intellectual property reform in the laboratory</a>
@@ -643,7 +825,7 @@ I. Benslimane, P. Crosetto, R. Magni-Berton, S. Varaine
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="7" data-categories="cmlzayUyMGVsaWNpdGF0aW9uJTJDZ2VuZGVy" data-listing-date-sort="1672527600000" data-listing-file-modified-sort="1796804275524" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="7" data-categories="cmlzayUyMGVsaWNpdGF0aW9uJTJDZ2VuZGVy" data-listing-date-sort="1672527600000" data-listing-file-modified-sort="1797262091955" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/gendersafe/index.html" class="no-external">Safe options induce gender differences in risk attitudes</a>
@@ -673,7 +855,7 @@ P. Crosetto, A. Filippin
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="8" data-categories="cGFyb2NoaWFsJTIwYWx0cnVpc20lMkNjb25mbGljdA==" data-listing-date-sort="1672527600000" data-listing-file-modified-sort="1796804275511" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="8" data-categories="cGFyb2NoaWFsJTIwYWx0cnVpc20lMkNjb25mbGljdA==" data-listing-date-sort="1672527600000" data-listing-file-modified-sort="1797262091940" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/conflict2/index.html" class="no-external">Egoism and Altruism in Intergroup Conflict</a>
@@ -703,7 +885,7 @@ S. Varaine, R. Magni-Berton, I. Benslimane, P. Crosetto
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="9" data-categories="Y2hvaWNlJTIwcHJvY2VzcyUyQ2F0dHJhY3Rpb24lMjBlZmZlY3Q=" data-listing-date-sort="1672527600000" data-listing-file-modified-sort="1796804275518" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="9" data-categories="Y2hvaWNlJTIwcHJvY2VzcyUyQ2F0dHJhY3Rpb24lMjBlZmZlY3Q=" data-listing-date-sort="1672527600000" data-listing-file-modified-sort="1797262091948" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/cs3/index.html" class="no-external">Fast then Slow: A Choice Process Explanation for the Attraction Effect</a>
@@ -733,7 +915,7 @@ A. Gaudeul, P. Crosetto
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="10" data-categories="Y2hvaWNlJTIwcHJvY2VzcyUyQ2JlbGllZiUyMGVsaWNpdGF0aW9u" data-listing-date-sort="1672527600000" data-listing-file-modified-sort="1796804275514" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="10" data-categories="Y2hvaWNlJTIwcHJvY2VzcyUyQ2JlbGllZiUyMGVsaWNpdGF0aW9u" data-listing-date-sort="1672527600000" data-listing-file-modified-sort="1797262091944" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/cnd/index.html" class="no-external">Comparing input interfaces to elicit belief distributions</a>
@@ -763,7 +945,7 @@ P. Crosetto, T. De Haan
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="11" data-categories="cGFyb2NoaWFsJTIwYWx0cnVpc20lMkNjb25mbGljdA==" data-listing-date-sort="1672527600000" data-listing-file-modified-sort="1796804275507" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="11" data-categories="cGFyb2NoaWFsJTIwYWx0cnVpc20lMkNjb25mbGljdA==" data-listing-date-sort="1672527600000" data-listing-file-modified-sort="1797262091936" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/conflict1/index.html" class="no-external">Attacking the Weak or the Strong? An Experiment on the Targets of Parochial Altruism</a>
@@ -793,7 +975,7 @@ S. Varaine, I. Benslimane, R. Magni Berton, P. Crosetto
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="12" data-categories="Z2FtZSUyMHRoZW9yeSUyQ2Nob2ljZSUyMHByb2Nlc3M=" data-listing-date-sort="1638313200000" data-listing-file-modified-sort="1796804275527" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="12" data-categories="Z2FtZSUyMHRoZW9yeSUyQ2Nob2ljZSUyMHByb2Nlc3M=" data-listing-date-sort="1638313200000" data-listing-file-modified-sort="1797262091958" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/Neuro/index.html" class="no-external">Subject heterogeneity as a driver of response times in an impunity game</a>
@@ -823,7 +1005,7 @@ P. Crosetto, W. Güth
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="13" data-categories="Y3Jvd2RmdW5kaW5nJTJDaW5ub3ZhdGlvbg==" data-listing-date-sort="1617228000000" data-listing-file-modified-sort="1796804275534" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="13" data-categories="Y3Jvd2RmdW5kaW5nJTJDaW5ub3ZhdGlvbg==" data-listing-date-sort="1617228000000" data-listing-file-modified-sort="1797262091964" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/crowfund3/index.html" class="no-external">The long-term effects of self pledging in reward crowdfunding</a>
@@ -853,7 +1035,7 @@ T. Regner, P. Crosetto
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="14" data-categories="c29jaWFsJTIwcHJlZmVyZW5jZXM=" data-listing-date-sort="1609455600000" data-listing-file-modified-sort="1796804275531" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="14" data-categories="c29jaWFsJTIwcHJlZmVyZW5jZXM=" data-listing-date-sort="1609455600000" data-listing-file-modified-sort="1797262091961" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/SocialPref/index.html" class="no-external">The Acceptability of Accountability</a>
@@ -881,7 +1063,7 @@ J. Bone, P. Crosetto, J. Hey, C. Pasca
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="15" data-categories="Y2VudHJhbCUyMGJpYXMlMkNiZWxpZWYlMjBlbGljaXRhdGlvbg==" data-listing-date-sort="1590962400000" data-listing-file-modified-sort="1796804275537" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="15" data-categories="Y2VudHJhbCUyMGJpYXMlMkNiZWxpZWYlMjBlbGljaXRhdGlvbg==" data-listing-date-sort="1590962400000" data-listing-file-modified-sort="1797262091968" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/cbias/index.html" class="no-external">Central tendency bias in belief elicitation</a>
@@ -911,7 +1093,7 @@ P. Crosetto, A. Filippin, P. Katušcák, J. Smith
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="16" data-categories="Y3Jvd2RmdW5kaW5nJTJDaW5ub3ZhdGlvbg==" data-listing-date-sort="1577833200000" data-listing-file-modified-sort="1796804275540" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="16" data-categories="Y3Jvd2RmdW5kaW5nJTJDaW5ub3ZhdGlvbg==" data-listing-date-sort="1577833200000" data-listing-file-modified-sort="1797262091974" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/crowfund2/index.html" class="no-external">The experience matters: participation-related rewards increase the success chances of crowdfunding campaigns</a>
@@ -941,7 +1123,7 @@ T. Regner, P. Crosetto
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="17" data-categories="c29jaWFsJTIwcHJlZmVyZW5jZXM=" data-listing-date-sort="1567288800000" data-listing-file-modified-sort="1796804275549" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="17" data-categories="c29jaWFsJTIwcHJlZmVyZW5jZXM=" data-listing-date-sort="1567288800000" data-listing-file-modified-sort="1797262091984" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/SVO/index.html" class="no-external">A flexible z-Tree and oTree implementation of the Social Value Orientation Slider Measure</a>
@@ -969,7 +1151,7 @@ P. Crosetto, O. Weisel, F. Winter
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="18" data-categories="bnV0cml0aW9uJTJDbGFiZWwlMkNiZWhhdmlvcmFsJTIwcHVibGljJTIwcG9saWN5" data-listing-date-sort="1546297200000" data-listing-file-modified-sort="1796804275543" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="18" data-categories="bnV0cml0aW9uJTJDbGFiZWwlMkNiZWhhdmlvcmFsJTIwcHVibGljJTIwcG9saWN5" data-listing-date-sort="1546297200000" data-listing-file-modified-sort="1797262091977" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/NutriScore/index.html" class="no-external">Modelling the impact of different front-of-package nutrition labels on mortality from non-communicable chronic disease</a>
@@ -1001,7 +1183,7 @@ M. Egnell, P. Crosetto, T. d’Almeida, E. Kesse-Guyot, M. Touvier, B. Ruffieux,
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="19" data-categories="bnV0cml0aW9uJTJDbGFiZWwlMkNiZWhhdmlvcmFsJTIwcHVibGljJTIwcG9saWN5" data-listing-date-sort="1546297200000" data-listing-file-modified-sort="1796804275546" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="19" data-categories="bnV0cml0aW9uJTJDbGFiZWwlMkNiZWhhdmlvcmFsJTIwcHVibGljJTIwcG9saWN5" data-listing-date-sort="1546297200000" data-listing-file-modified-sort="1797262091980" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/label/index.html" class="no-external">Nutritional and economic impact of 5 alternative front-of-pack nutritional labels: experimental evidence</a>
@@ -1033,7 +1215,7 @@ P. Crosetto, A. Lacroix, L. Muller, B. Ruffieux
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="20" data-categories="Z2FtZSUyMHRoZW9yeSUyQ2Nob2ljZSUyMHByb2Nlc3M=" data-listing-date-sort="1538604000000" data-listing-file-modified-sort="1796804275552" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="20" data-categories="Z2FtZSUyMHRoZW9yeSUyQ2Nob2ljZSUyMHByb2Nlc3M=" data-listing-date-sort="1538604000000" data-listing-file-modified-sort="1797262091987" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/centipede/index.html" class="no-external">Representation Effects in the Centipede Game</a>
@@ -1063,7 +1245,7 @@ P. Crosetto, M. Mantovani
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="21" data-categories="Y3Jvd2RmdW5kaW5nJTJDaW5ub3ZhdGlvbg==" data-listing-date-sort="1538344800000" data-listing-file-modified-sort="1796804275557" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="21" data-categories="Y3Jvd2RmdW5kaW5nJTJDaW5ub3ZhdGlvbg==" data-listing-date-sort="1538344800000" data-listing-file-modified-sort="1797262091990" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/crowfund1/index.html" class="no-external">It’s never too late: funding dynamics and self pledges in crowdfunding</a>
@@ -1093,7 +1275,7 @@ P. Crosetto, T. Regner
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="22" data-categories="bnV0cml0aW9uJTJDbGFiZWwlMkNiZWhhdmlvcmFsJTIwcHVibGljJTIwcG9saWN5" data-listing-date-sort="1496268000000" data-listing-file-modified-sort="1796804275569" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="22" data-categories="bnV0cml0aW9uJTJDbGFiZWwlMkNiZWhhdmlvcmFsJTIwcHVibGljJTIwcG9saWN5" data-listing-date-sort="1496268000000" data-listing-file-modified-sort="1797262092002" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/labelCND2/index.html" class="no-external">Modification des achats alimentaires en réponse à cinq logos nutritionnels</a>
@@ -1125,7 +1307,7 @@ P. Crosetto, A. Lacroix, L. Muller, B. Ruffieux
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="23" data-categories="cmlzayUyMGVsaWNpdGF0aW9u" data-listing-date-sort="1490997600000" data-listing-file-modified-sort="1796804275566" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="23" data-categories="cmlzayUyMGVsaWNpdGF0aW9u" data-listing-date-sort="1490997600000" data-listing-file-modified-sort="1797262091999" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/sound/index.html" class="no-external">The Sound of Others: Surprising Evidence of Conformist Behavior</a>
@@ -1153,7 +1335,7 @@ P. Crosetto, A. Filippin
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="24" data-categories="Y29vcGVyYXRpb24=" data-listing-date-sort="1490997600000" data-listing-file-modified-sort="1796804275563" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="24" data-categories="Y29vcGVyYXRpb24=" data-listing-date-sort="1490997600000" data-listing-file-modified-sort="1797262091996" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/exit/index.html" class="no-external">Better stuck together or free to go? Of the stability of cooperation when individuals have outside options</a>
@@ -1181,7 +1363,7 @@ A. Gaudeul, P. Crosetto, G. Riener
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="25" data-categories="Y29udGV4dCUyMGVmZmVjdHMlMkNjb21wZXRpdGlvbg==" data-listing-date-sort="1483225200000" data-listing-file-modified-sort="1796804275559" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="25" data-categories="Y29udGV4dCUyMGVmZmVjdHMlMkNjb21wZXRpdGlvbg==" data-listing-date-sort="1483225200000" data-listing-file-modified-sort="1797262091993" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/cs2/index.html" class="no-external">Choosing not to compete: Can firms maintain high prices by confusing consumers?</a>
@@ -1211,7 +1393,7 @@ P. Crosetto, A. Gaudeul
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="26" data-categories="Y29udGV4dCUyMGVmZmVjdHMlMkNhZGU=" data-listing-date-sort="1480546800000" data-listing-file-modified-sort="1796804275582" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="26" data-categories="Y29udGV4dCUyMGVmZmVjdHMlMkNhZGU=" data-listing-date-sort="1480546800000" data-listing-file-modified-sort="1797262092022" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/cs1/index.html" class="no-external">A Monetary Measure of the Strength and Robustness of the Attraction Effect</a>
@@ -1241,7 +1423,7 @@ P. Crosetto, A. Gaudeul
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="27" data-categories="aW5ub3ZhdGlvbg==" data-listing-date-sort="1480546800000" data-listing-file-modified-sort="1796804275577" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="27" data-categories="aW5ub3ZhdGlvbg==" data-listing-date-sort="1480546800000" data-listing-file-modified-sort="1797262092011" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/scrabble/index.html" class="no-external">Intellectual property rights hinder sequential innovation: experimental evidence</a>
@@ -1269,7 +1451,7 @@ J. Brüggemann, P. Crosetto, L. Meub, K. Bizer
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="28" data-categories="cmlzayUyMGVsaWNpdGF0aW9uJTJDZ2VuZGVy" data-listing-date-sort="1477954800000" data-listing-file-modified-sort="1796804275571" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="28" data-categories="cmlzayUyMGVsaWNpdGF0aW9uJTJDZ2VuZGVy" data-listing-date-sort="1477954800000" data-listing-file-modified-sort="1797262092005" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/gender/index.html" class="no-external">A Reconsideration of Gender Differences in Risk Attitudes</a>
@@ -1299,7 +1481,7 @@ A. Filippin, P. Crosetto
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="29" data-categories="cmlzayUyMGVsaWNpdGF0aW9u" data-listing-date-sort="1472680800000" data-listing-file-modified-sort="1796804275574" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="29" data-categories="cmlzayUyMGVsaWNpdGF0aW9u" data-listing-date-sort="1472680800000" data-listing-file-modified-sort="1797262092008" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/comparison/index.html" class="no-external">A Theoretical and Experimental Appraisal of Four Risk Elicitation Methods</a>
@@ -1327,7 +1509,7 @@ P. Crosetto, A. Filippin
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="30" data-categories="cmlzayUyMGVsaWNpdGF0aW9u" data-listing-date-sort="1472680800000" data-listing-file-modified-sort="1796804275585" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="30" data-categories="cmlzayUyMGVsaWNpdGF0aW9u" data-listing-date-sort="1472680800000" data-listing-file-modified-sort="1797262092026" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/illusion/index.html" class="no-external">Click’n’Roll: No Evidence of Illusion of Control</a>
@@ -1355,7 +1537,7 @@ A. Filippin, P. Crosetto
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="31" data-categories="bnV0cml0aW9uJTJDbGFiZWwlMkNiZWhhdmlvcmFsJTIwcHVibGljJTIwcG9saWN5" data-listing-date-sort="1470002400000" data-listing-file-modified-sort="1796804275579" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="31" data-categories="bnV0cml0aW9uJTJDbGFiZWwlMkNiZWhhdmlvcmFsJTIwcHVibGljJTIwcG9saWN5" data-listing-date-sort="1470002400000" data-listing-file-modified-sort="1797262092018" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/psychogda/index.html" class="no-external">Helping consumers with a front-of-pack label: numbers or colours? Experimental comparison between Guideline Daily Amount and Traffic Light in a diet-building exercise</a>
@@ -1387,7 +1569,7 @@ P. Crosetto, L. Muller, B. Ruffieux
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="32" data-categories="bnV0cml0aW9uJTJDbGFiZWwlMkNiZWhhdmlvcmFsJTIwcHVibGljJTIwcG9saWN5" data-listing-date-sort="1464732000000" data-listing-file-modified-sort="1796804275587" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="32" data-categories="bnV0cml0aW9uJTJDbGFiZWwlMkNiZWhhdmlvcmFsJTIwcHVibGljJTIwcG9saWN5" data-listing-date-sort="1464732000000" data-listing-file-modified-sort="1797262092031" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/labelCND1/index.html" class="no-external">Réponses des consommateurs à trois systèmes d’étiquetage nutritionnel face avant</a>
@@ -1419,7 +1601,7 @@ P. Crosetto, L. Muller, B. Ruffieux
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="33" data-categories="cmlzayUyMGVsaWNpdGF0aW9uJTJDZ2VuZGVy" data-listing-date-sort="1420066800000" data-listing-file-modified-sort="1796804275590" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="33" data-categories="cmlzayUyMGVsaWNpdGF0aW9uJTJDZ2VuZGVy" data-listing-date-sort="1420066800000" data-listing-file-modified-sort="1797262092034" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/pbias/index.html" class="no-external">A Study of Outcome Reporting Bias Using Gender Differences in Risk Attitudes</a>
@@ -1449,7 +1631,7 @@ P. Crosetto, A. Filippin, J. Heider
 
 </div>
 </div>
-<div class="quarto-post image-left" data-index="34" data-categories="cmlzayUyMGVsaWNpdGF0aW9u" data-listing-date-sort="1375308000000" data-listing-file-modified-sort="1796804275593" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="quarto-post image-left" data-index="34" data-categories="cmlzayUyMGVsaWNpdGF0aW9u" data-listing-date-sort="1375308000000" data-listing-file-modified-sort="1797262092037" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <div class="body">
 <h3 class="no-anchor listing-title">
 <a href="../publication/bomb/index.html" class="no-external">The Bomb Risk Elicitation Task</a>
@@ -1479,7 +1661,13 @@ P. Crosetto, A. Filippin
 </div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
-</div><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+</div>
+
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

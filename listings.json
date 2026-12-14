@@ -29,6 +29,11 @@
   {
     "listing": "/publication/index.html",
     "items": [
+      "/publication/i4rmeta/index.html",
+      "/publication/complexitycomment/index.html",
+      "/publication/eaa/index.html",
+      "/publication/resources/index.html",
+      "/publication/drain/index.html",
       "/publication/labelchapter/index.html",
       "/publication/ethics/index.html",
       "/publication/Vote/index.html",
